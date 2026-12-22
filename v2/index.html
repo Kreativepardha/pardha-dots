@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pardha Saradhi: weekday, weekend</title>
+<meta name="description" content="Forward deployed engineer and tech lead in Hyderabad. Drag the line to see the serious side, the playful side, or half of each.">
+<link rel="canonical" href="https://kreativepardha.github.io/pardha-dots/v2/"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Pardha Saradhi: weekday, weekend"><meta property="og:description" content="Forward deployed engineer and tech lead in Hyderabad. Drag the line to see the serious side, the playful side, or half of each."><meta property="og:type" content="website"><meta property="og:url" content="https://kreativepardha.github.io/pardha-dots/v2/"><meta property="og:image" content="https://kreativepardha.github.io/pardha-dots/v2/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;900&family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--x:50vw}*{box-sizing:border-box;min-width:0}body{margin:0;overflow-x:clip;background:#fff}
+.row{display:grid;min-height:94vh;min-height:94svh}.row>section{grid-area:1/1;display:grid;grid-template-columns:1.05fr .95fr;gap:4vw;align-items:center;padding:70px max(5vw,20px)}
+.a{background:#fff;color:#111;font:400 clamp(16px,1.35vw,20px)/1.5 "Schibsted Grotesk",Arial,sans-serif;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.b{background:#ff9c7d;color:#43103a;font:500 clamp(17px,1.45vw,22px)/1.45 Grandstander,"Comic Sans MS",sans-serif;clip-path:inset(0 0 0 var(--x))}
+.row:nth-child(even) .b{background:#7fd3c4}.row:nth-child(3n) .b{background:#ffd3e2}
+h1,h2{margin:0 0 .35em;font-weight:500;letter-spacing:-.045em;line-height:.95;font-size:clamp(42px,7.4vw,118px)}h2{font-size:clamp(33px,5.2vw,82px)}
+.b h1,.b h2{font-weight:900;letter-spacing:-.03em;rotate:-2deg}
+p{margin:0 0 .9em;max-width:40ch}svg{width:100%;max-height:66vh;overflow:visible}
+.a svg *{fill:none;stroke:#111;stroke-width:1.1;vector-effect:non-scaling-stroke}.a svg text{fill:#111;stroke:none;font:400 11px "Schibsted Grotesk",Arial}.a .d{stroke-dasharray:4 4}
+.b svg{filter:url(#wob)}.b svg *{stroke:#43103a;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}.b svg text{stroke:none;fill:#43103a;font:900 19px Grandstander}
+#h{position:fixed;top:0;bottom:0;left:var(--x);width:48px;margin-left:-24px;z-index:5;cursor:ew-resize;touch-action:none;background:linear-gradient(#111 0 0) center/3px 100% no-repeat;border:0;padding:0}
+#h span{position:absolute;top:50%;left:50%;translate:-50% -50%;width:58px;height:58px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;transition:scale .2s}#h:hover span{scale:1.12}#h svg{width:30px}
+nav{position:fixed;z-index:6;top:14px;left:0;right:0;display:flex;justify-content:space-between;padding:0 max(3vw,14px);pointer-events:none}
+nav button{pointer-events:auto;min-height:44px;padding:0 18px;border:0;cursor:pointer;font:700 16px "Schibsted Grotesk",Arial;background:#111;color:#fff;transition:padding .2s}nav button:last-child{background:#43103a;font-family:Grandstander;border-radius:22px}nav button:hover{padding:0 26px}
+:focus-visible{outline:4px solid #d1004f;outline-offset:3px}a{color:inherit;overflow-wrap:anywhere}
+@media(max-width:720px){.row>section{grid-template-columns:1fr;gap:20px;align-content:center}svg{max-height:38vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="wob"><feTurbulence baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></svg>
+<main id="m"></main>
+<button id="h" type="button" role="slider" aria-label="Weekday to weekend" aria-valuemin="0" aria-valuemax="100"><span><svg viewBox="0 0 30 20" fill="none" stroke="#fff" stroke-width="3"><path d="M9 3L2 10L9 17M21 3L28 10L21 17"/></svg></span></button>
+<nav aria-label="Pick a side"><button id="wd" type="button">Weekday</button><button id="we" type="button">Weekend</button></nav>
+<script>{
+const sp=n=>Array.from({length:n},(_,i)=>{const a=i/n*6.283;return `<path d="M${200+26*Math.cos(a)} ${200+26*Math.sin(a)}L${200+138*Math.cos(a)} ${200+138*Math.sin(a)}"/>`}).join('');
+const face=(x,y,s=1,z)=>`<g transform="translate(${x} ${y}) scale(${s})">${z?'<path d="M-16 0h12M6 0h12"/>':'<circle cx="-10" cy="0" r="3" fill="#43103a"/><circle cx="12" cy="0" r="3" fill="#43103a"/>'}<path d="M-9 14Q1 ${z?8:26} 12 14" fill="none"/></g>`;
+const wheelA=`<circle cx="200" cy="200" r="165"/><circle cx="200" cy="200" r="138"/><circle cx="200" cy="200" r="26"/>${sp(12)}<path class="d" d="M10 200H390M200 10V390"/><text x="312" y="66">Ø 330</text>`;
+const wheelB=`<circle cx="200" cy="200" r="165" fill="#ffd84a"/><circle cx="200" cy="200" r="138" fill="#ff9c7d"/>${sp(12)}<circle cx="200" cy="200" r="52" fill="#fff"/>${face(200,192,1.4)}<path d="M20 372Q90 350 150 374M250 376Q320 354 390 372" fill="none"/>`;
+const org=(b)=>{const p=[[200,70],[70,270],[157,270],[243,270],[330,270]];return p.slice(1).map(([x,y])=>`<path d="M200 ${b?110:98}V180H${x}V${y-(b?38:28)}" fill="none"/>`).join('')+p.map(([x,y],i)=>b?`<circle cx="${x}" cy="${y}" r="${i?37:46}" fill="${['#d1004f','#ffd84a','#fff','#9b8cff','#ff9c7d'][i]}"/>${face(x,y-6,i?.95:1.1,i===2)}`:`<rect x="${x-(i?36:60)}" y="${y-28}" width="${i?72:120}" height="56"/><text x="${x}" y="${y+4}" text-anchor="middle">${i?'Agent '+i:'Manager'}</text>`).join('')+(b?'<text x="150" y="345" text-anchor="middle">zzz</text>':'')};
+const cols=['#d1004f','#ffd84a','#43103a','#7fd3c4','#fff','#ff7a4f','#9b8cff'];
+const filmA=`<rect x="20" y="110" width="360" height="180"/>${Array.from({length:35},(_,i)=>`<path d="M${30+i*10} 110V290"/>`).join('')}<path class="d" d="M20 320H380"/><text x="200" y="342" text-anchor="middle">One stripe per frame</text>`;
+const filmB=Array.from({length:12},(_,i)=>`<rect x="${20+i*30}" y="110" width="30" height="180" fill="${cols[(i*5)%7]}"/>`).join('')+`<path d="M60 110L20 40M340 110L380 40" /><circle cx="200" cy="200" r="50" fill="#fff"/>${face(200,192,1.4)}`;
+const grid=b=>Array.from({length:250},(_,i)=>{const x=20+(i%25)*15,y=90+Math.floor(i/25)*24;return b?(i%25%3===0&&Math.floor(i/25)%2===0?`<circle cx="${x+8}" cy="${y+6}" r="16" fill="${cols[i%7]}"/>${face(x+8,y+3,.45)}`:''):`<circle cx="${x}" cy="${y}" r="4"/>`}).join('')+(b?'':'<text x="20" y="345">n = 250</text>');
+const mail=b=>`<rect x="40" y="100" width="320" height="200" fill="#fff"/><path d="M40 100L200 220L360 100" fill="none"/>${b?face(200,252,1.3)+'<path d="M90 300L70 350M310 300L330 350"/>':'<path class="d" d="M40 325H360"/><text x="200" y="346" text-anchor="middle">Usually monitored</text>'}`;
+const R=[
+[`<h1>Pardha Saradhi</h1><p>Forward deployed engineer, founding engineer and tech lead at Secnode, a security startup. Hyderabad.</p><p>I help build the platform, then deploy it where the customer is.</p>`,wheelA,`<h1>Pardha Saradhi</h1><p>My name means charioteer. I drive people into battles that aren’t mine and I’m weirdly good at it.</p><p>Watches too many films. Names repositories “nothing”.</p>`,wheelB],
+[`<h2>Agent orchestration</h2><p>Kreative Krew. An open-source tool in which a manager writes briefs, a person approves them and agents carry them out. The manager is blocked from writing code.</p>`,org(0),`<h2>I hired a boss for robots</h2><p>It’s called Kreative Krew. She’s bossy and not allowed to touch anything. When a robot gets sleepy, it’s retired and a fresh one double-checks its homework.</p>`,org(1)],
+[`<h2>Frame-level colour analysis</h2><p>FilmDNA reduces a film to one image, a stripe per frame. Reelytics measures how your ratings differ from the consensus. Both in progress.</p>`,filmA,`<h2>I squash films</h2><p>A whole film, flattened into one stripy picture. Then I built a thing that works out who you are from the films you’re wrong about. Not finished! Soon!</p>`,filmB],
+[`<h2>Community leadership</h2><p>Founded CodeXP, the first tech club at my university, and ran the college’s first 24-hour hackathon with more than 250 participants.</p>`,grid(0),`<h2>I kept 250 people up</h2><p>One night, one hackathon, a club that didn’t exist before we made it. All in all, a big sleepover with laptops.</p>`,grid(1)],
+[`<h2>Contact</h2><p>For anything that needs building, deploying or removing.</p><p><a href="mailto:saradhipardha12@gmail.com">saradhipardha12@gmail.com</a></p>`,mail(0),`<h2>Say hi!</h2><p>Bring a broken thing, or a film I haven’t seen.</p><p><a href="mailto:saradhipardha12@gmail.com">saradhipardha12@gmail.com</a></p>`,mail(1)]];
+const s=x=>`<svg viewBox="0 0 400 400" aria-hidden="true">${x}</svg>`;
+document.getElementById('m').innerHTML=R.map((r,i)=>`<div class="row"><section class="a" aria-label="Weekday, part ${i+1}"><div>${r[0]}</div>${s(r[1])}</section><section class="b" aria-label="Weekend, part ${i+1}"><div>${r[2]}</div>${s(r[3])}</section></div>`).join('');
+const h=document.getElementById('h'),calm=matchMedia('(prefers-reduced-motion:reduce)');let v=innerWidth>720?74:50,raf;
+const set=n=>{v=Math.min(100,Math.max(0,n));document.documentElement.style.setProperty('--x',v+'vw');h.setAttribute('aria-valuenow',Math.round(v));h.setAttribute('aria-valuetext',v>50?'Mostly weekday':'Mostly weekend');h.style.left=`clamp(5px,${v}vw,calc(100vw - 5px))`};
+const to=n=>{cancelAnimationFrame(raf);if(calm.matches)return set(n);const f=v,t0=performance.now();(function s(t){const k=Math.min(1,Math.max(0,(t-t0)/650)),e=1-(1-k)**4;set(f+(n-f)*e);if(k<1)raf=requestAnimationFrame(s)})(t0)};
+h.onpointerdown=e=>{cancelAnimationFrame(raf);h.setPointerCapture(e.pointerId);h.onpointermove=m=>set(m.clientX/innerWidth*100)};h.onpointerup=()=>h.onpointermove=null;
+h.onkeydown=e=>{const d={ArrowLeft:-5,ArrowRight:5}[e.key];if(d){e.preventDefault();set(v+d)}};
+document.getElementById('wd').onclick=()=>to(100);document.getElementById('we').onclick=()=>to(0);set(v);
+}</script></body></html>
